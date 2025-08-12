@@ -1,0 +1,64 @@
+/* You can add global styles to this file, and also import other style files */
+/* You can add global styles to this file, and also import other style files */
+:root{
+    --color:#FF832B;
+    --radius:5px;
+    --shadow:rgba(0, 0, 0, 0.16) 0px 1px 4px;
+    --border:1px solid black;
+    --body:#FF832B;
+}
+
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+
+
+}
+body{
+    height: 100vh;
+    width: 100vw;
+}
+h1{
+    font-weight: 700;
+    font-size:2.5em ;
+}
+ul{
+    margin: unset;
+}
+
+
+.table-container{
+    height: 100% !important;
+}
+.title{
+    font-size: 1.6em;
+    font-weight: 700;
+    color: var(--color);
+}
+.subtitle{
+    font-size: 1.2em;
+    font-weight: 700;
+    color: var(--color);
+}
+.input_auto_fit_2{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+    align-items: end;
+}
+
+.input_auto_fit {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(clamp(200px, 33%, 400px), 1fr));
+    gap: 20px;
+    align-items: end;
+}
+
+@media (max-width: 600px) {
+    .input_auto_fit{
+    
+        grid-template-columns: repeat(auto-fit, minmax(100%, 1fr));
+       
+    }
+}

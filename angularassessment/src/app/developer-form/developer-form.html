@@ -1,0 +1,57 @@
+
+<div class="mt-4">
+    <input [id]="id" type="checkbox" [formControl]="control" style="margin-right: 10px;">
+    <label [for]="id">{{name}}</label>
+    <div class="input_auto_fit_2">
+        <app-input-component   [placeholder]="'Contract Duration'" [label]="'Contract Duration'" [controller]="developergroup.get('contractDuration')" [disable]="isdisable"></app-input-component>
+        <app-input-component   [placeholder]="'Bill rate /Hr'" [label]="'Bill Rate'" [controller]="developergroup.get('billRate')" [disable]="isdisable"></app-input-component>
+        <xjin-dropdown
+              [DropdownStyle]="style.Dropdownstyle" 
+              [FormControl]="developergroup.get('brCurrency')"
+              [DropperStyle]="style.DropperStyle" 
+              [Readonly]="true"
+              [LabelStyle]="style.LabelStyle"
+               [Icons]="style.Icon"
+               [SetData]="currency"
+               [Label]="'Currency'"
+               >
+               <ng-template let-row>
+                <div [ngStyle]="style.Dropdownlist" [value]="row.name" >{{row.name}}</div>
+              </ng-template>
+              </xjin-dropdown>
+              <app-input-component   [placeholder]="'Standard Time BR /Hr'" [label]="'Standard Time BR'" [controller]="developergroup.get('standardtimeBR')" [disable]="isdisable"></app-input-component>
+              <xjin-dropdown
+                    [DropdownStyle]="style.Dropdownstyle" 
+                    [FormControl]="developergroup.get('stbrcurrency')"
+                    [DropperStyle]="style.DropperStyle" 
+                    [LabelStyle]="style.LabelStyle"
+                    [Readonly]="true"
+                     [Icons]="style.Icon"
+                     [SetData]="currency"
+                     [Label]="'Currency'"
+                     >
+                     <ng-template let-row>
+                      <div [ngStyle]="style.Dropdownlist" [value]="row.name" >{{row.name}}</div>
+                    </ng-template>
+                    </xjin-dropdown>
+
+
+                    <app-input-component   [placeholder]="'Over Time BR /Hr'" [label]="'Over Time BR'" [controller]="developergroup.get('overTimeBR')" [disable]="isdisable"></app-input-component>
+                    <xjin-dropdown
+                          [DropdownStyle]="style.Dropdownstyle" 
+                          [DropperStyle]="style.DropperStyle" 
+                          [FormControl]="developergroup.get('otbrcurrency')"
+                          [Readonly]="true"
+                          [LabelStyle]="style.LabelStyle"
+                           [Icons]="style.Icon"
+                           [SetData]="currency"
+                           [Label]="'Currency'"
+                           >
+                           <ng-template let-row>
+                            <div [ngStyle]="style.Dropdownlist" [value]="row.name" >{{row.name}}</div>
+                          </ng-template>
+                          </xjin-dropdown>
+    </div>
+</div>
+
+

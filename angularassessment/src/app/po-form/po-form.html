@@ -1,0 +1,92 @@
+<div class="w-100 h-100 p-4" style="display: flex; flex-direction: column; gap: 20px; justify-content: space-between;">
+    <app-history [Title]="''">
+        <!-- <app-button [name]="'save'"></app-button> -->
+    </app-history>
+    <div style="overflow-y: auto; height: 100%; ">
+      
+        <div class="mt-3 ">
+          <div class="input_auto_fit">
+            <xjin-dropdown 
+            
+            [DropdownStyle]="style.Dropdownstyle" 
+            [DropperStyle]="style.DropperStyle" 
+            [LabelStyle]="style.LabelStyle"
+            [FormControl]="pogroup.get('clientName')"
+             [Icons]="style.Icon"
+             [SetData]="clientdata"
+             [Readonly]="true"
+             [Label]="'Client Name'"
+             [MaxHeight]="200">
+              <ng-template let-row>
+                <div [ngStyle]="style.Dropdownlist" [value]="row.name">{{row.name}}</div>
+              </ng-template>
+            </xjin-dropdown>
+             <xjin-dropdown 
+             [DropdownStyle]="style.Dropdownstyle" 
+             [DropperStyle]="style.DropperStyle" 
+             [FormControl]="pogroup.get('poType')"
+             [Readonly]="true"
+             [LabelStyle]="style.LabelStyle"
+              [Icons]="style.Icon"
+              [Label]="'Purchase Order Type'"
+              [SetData]="potype"
+              [MaxHeight]="200"
+              >
+              <ng-template let-row>
+                <div [ngStyle]="style.Dropdownlist" [value]="row.name" (click)="getpotypeid(row.id)" >{{row.name}}</div>
+              </ng-template>
+            </xjin-dropdown>
+              <app-input-component   [placeholder]="'PO Number'" [label]="'Purchase Order No'" [controller]="pogroup.get('poNo')"></app-input-component>
+              <xjin-datepicker [disabled]="isdisable" [inputStyle]="style.datepicker" [labelStyle]="style.LabelStyle" [label]="'Received On'" [controller]="pogroup.get('receivedOn')"  ></xjin-datepicker>
+             <app-input-component [placeholder]="'Received From Name'" [label]="'Received From'" [controller]="pogroup.get('receivedFrom')" ></app-input-component>
+             <app-input-component [placeholder]="'Received From Email ID'" [label]="''" [controller]="pogroup.get('receivedFromemail')" ></app-input-component>
+             <div class="d-flex gap-5">
+              <xjin-datepicker [disabled]="isdisable" [inputStyle]="style.datepicker" [labelStyle]="style.LabelStyle" [controller]="pogroup.get('postartdate')"  [label]="'PO Start Date'"></xjin-datepicker>
+              <xjin-datepicker [disabled]="isdisable" [inputStyle]="style.datepicker" [labelStyle]="style.LabelStyle" [controller]="pogroup.get('poenddate')" [minDate]="pogroup.get('postartdate')?.value" [label]="'PO End Date'"></xjin-datepicker>
+             </div>
+             <div class="d-flex gap-5 align-items-end">
+              <app-input-component [placeholder]="'Budget'" [label]="'Budget'" [type]="'number'" [controller]="pogroup.get('budget')" ></app-input-component>
+              <xjin-dropdown
+              [DropdownStyle]="style.Dropdownstyle" 
+              [DropperStyle]="style.DropperStyle" 
+              [FormControl]="pogroup.get('currency')"
+              [LabelStyle]="style.LabelStyle"
+              [Readonly]="true"
+               [Icons]="style.Icon"
+               [SetData]="currency"
+               [Label]="'Currency'"
+      
+               >
+               <ng-template let-row>
+                <div [ngStyle]="style.Dropdownlist" [value]="row.name" >{{row.name}}</div>
+              </ng-template>
+              </xjin-dropdown>
+             </div>
+          </div>
+        <div class="talent-section mt-5 mb-3 d-flex justify-content-between align-items-center">
+          <span class="tech-talent-title">Talent Details</span>
+          <span>
+            <app-button *ngIf="groupid==1" [type]="'clear'" [name]="'+ Add Another'" (Click)="AddTelent($event)"></app-button>
+          </span>
+        </div>
+        <div>
+          <app-talent-form
+          *ngFor="let group of talentDetails.controls; let i = index"
+          [talentform]="group" (remove)="deleteform($event)">
+        </app-talent-form>
+        </div>
+    </div>
+    </div>
+    <div style="height: 60px;" class=" d-flex gap-3 align-items-end justify-content-end px-3" >
+      <div style="width: 100px;">
+        <app-button [type]="'clear'" [name]="'Reset'" (Click)="reset($event)"></app-button>
+      </div>
+    <div style="width: 100px;">
+      <app-button [type]="'submit'" (Click)="save($event)" [name]="'Save'"></app-button>
+    </div>
+   
+      
+
+</div>
+
+<!-- //sochna --hasna -- karna -->

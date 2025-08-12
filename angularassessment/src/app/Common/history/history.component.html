@@ -1,0 +1,10 @@
+<div style="height: 60px; width: 100%; background-color: white;  padding: 20px; display: flex; align-items: center; justify-content: space-between; box-shadow: var(--shadow);">
+    <span (click)="goBack()" class="subtitle d-flex align-items-center" style="cursor: pointer;" > <img style="height: 22px;" [src]="imageurl+'back.svg'" class="mx-2" alt=""> <div class="mx-2">
+        <div class="d-flex align-items-center">
+            <div class="subtitle">{{Title}}</div>
+        </div>
+    </div></span>
+    <div>
+       <ng-content></ng-content>
+    </div>
+</div>

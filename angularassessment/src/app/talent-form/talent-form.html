@@ -1,0 +1,28 @@
+<div class="talent-form mt-5 py-2">
+    <div class="input_auto_fit">
+        <div class="input_auto_fit">
+            <xjin-dropdown 
+          [FormControl]="talentform.get('title')"
+            [DropdownStyle]="style.Dropdownstyle" 
+            [DropperStyle]="style.DropperStyle" 
+            [LabelStyle]="style.LabelStyle"
+             [Icons]="style.Icon"
+             [Readonly]="true"
+             [Label]="'Job Title/REQ Name'"
+             [SetData]="jobtitle"
+             [MaxHeight]="200"
+             >
+             <ng-template let-row>
+                <div [ngStyle]="style.Dropdownlist" [value]="row.name" (click)="gettalent($event,row.id)" >{{row.name}}</div>
+              </ng-template>
+            </xjin-dropdown>
+              <app-input-component [placeholder]="'PO Number'" [controller]="this.talentform.get('id')" [label]="'Job ID/REQ ID'"  [disable]="true"></app-input-component>
+        </div>
+          <div class="d-flex justify-content-end align-items-center gap-2 mx-3">
+            <img [src]="Imageurl+'delete.svg'" height="24px" style="cursor: pointer;" alt="" (click)="this.remove.emit(talentform)">
+            <span style="font-size: 50px; cursor: pointer; color: rgba(0, 0, 0, 0.2);" class="mb-2">-</span>
+          </div>
+    </div>
+    <app-developer-form *ngFor="let group of gettalents.controls; let i = index"
+    [developergroup]="group"></app-developer-form>
+</div>

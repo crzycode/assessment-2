@@ -1,0 +1,22 @@
+
+.input_fields{
+    height: 38px;
+    width: 100%;
+    border: 1px solid rgb(196, 196, 196);
+    border-radius: 5px;
+    background-color: white;
+}
+.input{
+    height: 100%;
+    width: 100%;
+    outline: unset;
+    border: unset;
+    background-color: transparent;
+}
+.input_fields_disable{
+    height: 38px;
+    width: 100%;
+    border: 1px solid rgb(196, 196, 196);
+    background-color: #f9f9f9;
+    border-radius: 5px;
+}

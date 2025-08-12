@@ -1,0 +1,40 @@
+pipeline {
+    agent any
+    stages {
+        stage("Checkout") {
+            steps {
+                checkout scm
+            }
+        }
+        stage("Build") {
+            steps {
+                sh 'npm install'
+                sh 'npm run build'
+            }
+        }
+        stage("Deploy") {
+            steps {
+                script {
+                    try {
+                        sh 'docker-compose --version'
+                        sh 'docker-compose up -d --build'
+                    } catch (Exception e) {
+                        currentBuild.result = 'FAILURE'
+                        throw e
+                    }
+                }
+            }
+        }
+    }
+    post {
+        always {
+            sh 'docker-compose logs || true'
+        }
+        success {
+            echo 'Deployment completed successfully!'
+        }
+        failure {
+            echo 'Deployment failed. Check logs for details.'
+        }
+    }
+}
